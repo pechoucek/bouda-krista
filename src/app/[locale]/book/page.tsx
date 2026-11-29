@@ -131,6 +131,10 @@ function BookPageInner({ locale: l }: { locale: Locale }) {
     setError("");
     setLoading(true);
 
+    const isTestMode = about.includes("bouda2026");
+    const totalValue = isTestMode ? 25 : (priceInfo?.total ?? 0);
+    const nightsValue = isTestMode ? (priceInfo?.nights ?? 1) : (priceInfo?.nights ?? "—");
+
     const res = await fetch("/api/reservation-request", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -143,8 +147,8 @@ function BookPageInner({ locale: l }: { locale: Locale }) {
         guestEmail:   email,
         guests,
         about,
-        nights:       priceInfo?.nights ?? "—",
-        total:        priceInfo?.total?.toLocaleString("cs-CZ") ?? "—",
+        nights:       nightsValue,
+        total:        totalValue,
         locale:       l,
       }),
     });
