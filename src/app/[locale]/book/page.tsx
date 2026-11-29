@@ -131,9 +131,9 @@ function BookPageInner({ locale: l }: { locale: Locale }) {
     setError("");
     setLoading(true);
 
-    const isTestMode = about.includes("bouda2026");
+    const isTestMode = about.toLowerCase().replace(/\s/g, "").includes("bouda2026");
     const totalValue = isTestMode ? 25 : (priceInfo?.total ?? 0);
-    const nightsValue = isTestMode ? (priceInfo?.nights ?? 1) : (priceInfo?.nights ?? "—");
+    const nightsValue = priceInfo?.nights ?? 1;
 
     const res = await fetch("/api/reservation-request", {
       method: "POST",
