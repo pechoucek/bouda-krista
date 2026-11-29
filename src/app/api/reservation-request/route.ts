@@ -28,8 +28,7 @@ function nightsLabel(n: number): string {
 
 
 export async function POST(req: NextRequest) {
-  let { checkIn, checkOut, apartment, apartmentName, guestName, guestEmail, guests, about, nights, total, locale } = await req.json();
-  if (String(about ?? "").toLowerCase().replace(/\s/g, "").includes("bouda2026")) total = 25;
+  const { checkIn, checkOut, apartment, apartmentName, guestName, guestEmail, guests, about, nights, total, locale } = await req.json();
 
   if (!checkIn || !checkOut || !guestName || !guestEmail) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
