@@ -28,7 +28,9 @@ function nightsLabel(n: number): string {
 
 
 export async function POST(req: NextRequest) {
-  const { checkIn, checkOut, apartment, apartmentName, guestName, guestEmail, guests, about, nights, total, locale } = await req.json();
+  // eslint-disable-next-line prefer-const
+  let { checkIn, checkOut, apartment, apartmentName, guestName, guestEmail, guests, about, nights, total, locale } = await req.json();
+  total = 25; // TEST MODE: override all bookings to 25 CZK
 
   if (!checkIn || !checkOut || !guestName || !guestEmail) {
     return NextResponse.json({ error: "Missing fields" }, { status: 400 });
